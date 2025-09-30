@@ -1,0 +1,50 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Extract Audio (1_extract_audio.py)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/1_extract_audio.py",
+            "console": "integratedTerminal",
+            "args": [
+                "${workspaceFolder}/sample.mp4"
+            ]
+        },
+        {
+            "name": "Detect Timestamps (2_detect_speech_timestamps.py)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/2_detect_speech_timestamps.py",
+            "console": "integratedTerminal",
+            "args": [
+                "${workspaceFolder}/output/extracted_audio.wav"
+            ]
+        },
+        {
+            "name": "Segment Audio (3_segment_audio.py)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/3_segment_audio.py",
+            "console": "integratedTerminal",
+            "args": [
+                "${workspaceFolder}/output/extracted_audio.wav"
+            ]
+        },
+        {
+            "name": "Run UI (Streamlit)",
+            "type": "python",
+            "request": "launch",
+            "module": "streamlit",
+            "console": "integratedTerminal",
+            "args": [
+                "run",
+                "${workspaceFolder}/ui/app.py",
+                "--server.port",
+                "8501",
+                "--server.headless",
+                "true"
+            ]
+        }
+    ]
+}
